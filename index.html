@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Verb Quest — 100 English Verbs</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{
+  --bg:#f4f8ff;--card:#fff;--ink:#17233c;--muted:#71809d;--blue:#5b7cfa;
+  --purple:#8c5cf6;--cyan:#28c7d9;--green:#35c98b;--yellow:#ffc857;--red:#ff6b7a;
+  --shadow:0 18px 50px rgba(50,74,130,.13);--radius:24px;
+}
+*{box-sizing:border-box} body{margin:0;background:linear-gradient(135deg,#f7fbff 0%,#eef5ff 55%,#f8f2ff 100%);color:var(--ink);font-family:'Nunito',sans-serif;min-height:100vh}
+button,input{font:inherit} button{cursor:pointer;border:0}
+.app{display:flex;min-height:100vh}.side{width:275px;background:#fff;border-right:1px solid #e8edfa;padding:28px 18px;position:sticky;top:0;height:100vh;z-index:5}
+.logo{display:flex;align-items:center;gap:12px;padding:5px 12px 30px}.logo-icon{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--blue),var(--purple));display:grid;place-items:center;color:#fff;font-size:25px;box-shadow:0 10px 24px #6d6df04a}.logo h1{font-family:'Baloo 2';font-size:27px;line-height:1;margin:0}.logo span{color:var(--blue)}
+.nav{display:grid;gap:9px}.nav button{background:transparent;text-align:left;padding:15px 16px;border-radius:16px;color:#65738f;font-weight:800;display:flex;gap:12px;align-items:center}.nav button:hover{background:#f1f5ff}.nav button.active{background:linear-gradient(90deg,#edf2ff,#f5efff);color:var(--blue);box-shadow:inset 4px 0 var(--blue)}.nav .ico{width:25px;text-align:center;font-size:20px}
+.progress-box{margin:30px 10px 0;padding:18px;border-radius:20px;background:linear-gradient(145deg,#f0f4ff,#faf4ff)}.progress-box small{color:var(--muted);font-weight:800}.bar{height:9px;background:#dfe7f8;border-radius:20px;overflow:hidden;margin:10px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--blue),var(--purple));border-radius:20px;width:0}
+.main{flex:1;padding:34px 42px;max-width:1500px;margin:auto;width:100%}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:24px}.hello h2{font-family:'Baloo 2';font-size:34px;margin:0}.hello p{margin:2px 0;color:var(--muted);font-weight:700}.streak{background:#fff;padding:11px 16px;border-radius:18px;box-shadow:var(--shadow);font-weight:900;color:#f28c32}
+.page{display:none}.page.active{display:block}
+.hero{border-radius:30px;padding:34px;background:linear-gradient(120deg,#5c7dfb,#765cf5 48%,#9c61f3);color:#fff;position:relative;overflow:hidden;box-shadow:0 20px 55px #6274e33b}.hero:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;right:-70px;top:-100px;background:#ffffff18}.hero h3{font-family:'Baloo 2';font-size:36px;margin:0 0 5px;position:relative;z-index:1}.hero p{max-width:680px;font-weight:700;opacity:.92;position:relative;z-index:1}.cta{margin-top:18px;background:#fff;color:#536ff2;padding:13px 20px;border-radius:14px;font-weight:900}
+.module-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}.module{background:#fff;border-radius:24px;padding:24px;box-shadow:var(--shadow);border:1px solid #edf1fa;transition:.2s}.module:hover{transform:translateY(-3px)}.module .micon{font-size:34px}.module h4{font-family:'Baloo 2';font-size:25px;margin:8px 0 2px}.module p{color:var(--muted);font-weight:700;margin:0 0 15px}.go{padding:10px 15px;border-radius:12px;background:#eef3ff;color:#526ff1;font-weight:900}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:18px}.section-head h3{font-family:'Baloo 2';font-size:32px;margin:0}.section-head p{color:var(--muted);font-weight:700;margin:3px 0}.filter{padding:11px 14px;border:1px solid #dfe6f5;border-radius:13px;background:#fff;color:var(--ink);font-weight:800}
+.table-controls{display:flex;gap:8px;flex-wrap:wrap}.filter-btn{padding:10px 14px;border-radius:12px;background:#fff;border:1px solid #e1e7f3;color:#65738f;font-weight:900}.filter-btn.active{background:#eef3ff;color:var(--blue);border-color:#cdd8ff}.study-label{display:inline-flex;padding:7px 12px;border-radius:999px;background:#eef3ff;color:var(--blue);font-weight:900;font-size:12px;margin-bottom:8px}.study-form{font-family:'Baloo 2';font-size:22px;color:var(--purple);margin-top:8px}.smart-note{margin-top:18px;padding:13px 16px;border-radius:15px;background:#f4f7ff;color:#65738f;font-weight:800}.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:18px}.mode-chip{padding:12px;border-radius:14px;background:#f5f7fc;color:#66738c;font-weight:900}.mode-chip.active{background:#edf2ff;color:var(--blue)}
+.table-wrap{background:#fff;border-radius:22px;box-shadow:var(--shadow);overflow:auto}.verbs{width:100%;border-collapse:collapse;min-width:650px}.verbs th{background:#f3f6ff;color:#64718d;font-size:13px;text-transform:uppercase;letter-spacing:.5px}.verbs th,.verbs td{padding:15px 18px;text-align:left;border-bottom:1px solid #eef2f8}.verbs tr:last-child td{border:0}.verbs td{font-weight:700}.verbs td:nth-child(2),.verbs td:nth-child(3){color:var(--blue);font-weight:900}.tag{font-size:11px;padding:5px 9px;border-radius:99px;background:#ecfbf5;color:#159365;font-weight:900}.tag.irregular{background:#fff0f2;color:#e44d63}
+.quiz{max-width:800px;margin:auto}.quiz-card{background:#fff;border-radius:28px;padding:30px;box-shadow:var(--shadow);text-align:center}.mode{display:inline-flex;background:#f0f4ff;padding:5px;border-radius:13px;margin-bottom:20px}.mode button{padding:9px 14px;background:transparent;border-radius:9px;font-weight:900;color:#697792}.mode button.active{background:#fff;color:var(--blue);box-shadow:0 4px 14px #5b7cfa1c}.qnum{color:var(--muted);font-weight:900;font-size:14px}.question{font-family:'Baloo 2';font-size:34px;margin:10px 0}.prompt{color:var(--muted);font-weight:800;margin-bottom:20px}.answers{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.answer{padding:16px;border:2px solid #e4e9f4;background:#fff;border-radius:16px;font-weight:900;color:var(--ink);transition:.15s}.answer:hover{border-color:#aebcf8;background:#f7f9ff}.answer.correct{border-color:var(--green);background:#edfff7;color:#11875a}.answer.wrong{border-color:var(--red);background:#fff0f2;color:#d64a5d}.feedback{min-height:28px;margin:18px 0 5px;font-weight:900}.next{background:linear-gradient(90deg,var(--blue),var(--purple));color:#fff;padding:13px 23px;border-radius:14px;font-weight:900;display:none}.next.show{display:inline-block}
+.write{display:flex;gap:10px;justify-content:center}.write input{width:250px;padding:14px 16px;border:2px solid #e3e8f4;border-radius:14px;outline:0;font-weight:900}.write input:focus{border-color:var(--blue)}.write button{padding:13px 18px;border-radius:14px;background:var(--blue);color:#fff;font-weight:900}
+.score{font-family:'Baloo 2';font-size:26px;color:var(--purple);margin-top:10px}
+.tip{background:#fff8e7;border:1px solid #ffe4a6;padding:14px 17px;border-radius:16px;color:#8a661c;font-weight:800;margin-top:18px}
+.mobile-menu{display:none;position:fixed;left:14px;top:16px;z-index:20;width:48px;height:48px;border-radius:15px;background:#fff;color:#526ff1;box-shadow:0 10px 28px rgba(50,74,130,.16);font-size:22px;font-weight:900}
+@media(max-width:900px){
+  .side{width:82px;padding:20px 10px}
+  .logo h1,.nav span:not(.ico),.progress-box{display:none}
+  .logo{padding:5px 7px 25px}
+  .main{padding:25px 20px}
+}
+@media(max-width:600px){
+  .side{display:block;position:fixed;left:-275px;top:0;width:275px;height:100dvh;padding:20px 18px;transition:left .25s ease;box-shadow:12px 0 35px rgba(35,55,100,.15)}
+  .side.mobile-open{left:0}
+  .logo h1,.nav span:not(.ico),.progress-box{display:block}
+  .logo{padding:5px 12px 25px}
+  .main{padding:20px 14px;padding-top:78px}
+  .mobile-menu{display:grid!important}
+  .top{align-items:flex-start}
+  .hero h3{font-size:29px}
+  .module-grid{grid-template-columns:1fr}
+  .answers{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app">
+<aside class="side">
+  <div class="logo"><div class="logo-icon">⚡</div><h1>Verb<span>Quest</span></h1></div>
+  <nav class="nav">
+    <button class="active" data-page="home"><span class="ico">🏠</span><span>Tổng quan</span></button>
+    <button data-page="table"><span class="ico">📚</span><span>Xem bảng</span></button>
+    <button data-page="regular"><span class="ico">🟢</span><span>Học hợp quy tắc</span></button>
+    <button data-page="v2"><span class="ico">🔵</span><span>Học V2</span></button>
+    <button data-page="v3"><span class="ico">🟣</span><span>Học V3</span></button>
+    <button data-page="quiz"><span class="ico">🎯</span><span>Học tổng hợp</span></button>
+  </nav>
+  <div class="progress-box"><small>TIẾN ĐỘ</small><div class="bar"><i id="sideBar"></i></div><b id="sidePct">0%</b></div>
+</aside>
+
+<button class="mobile-menu" aria-label="Mở menu" onclick="toggleMobileMenu()">☰</button>
+<main class="main">
+<div class="top"><div class="hello"><h2>Verb Quest 🎮</h2><p></p></div><div class="streak">🔥 <span id="streak">0</span> lượt đúng</div></div>
+
+<section id="home" class="page active">
+<div class="hero"><h3>Học động từ</h3><button class="cta" onclick="showPage('quiz')">🚀 Bắt đầu</button></div>
+<div class="module-grid">
+<div class="module"><div class="micon">📚</div><h4>Xem bảng</h4><p>Tra V1, V2, V3 và nghĩa.</p><button class="go" onclick="showPage('table')">Mở bảng →</button></div>
+<div class="module"><div class="micon">🟢</div><h4>Học hợp quy tắc</h4><p>V2 + V3 trong cùng một bài.</p><button class="go" onclick="showPage('regular')">Học ngay →</button></div>
+<div class="module"><div class="micon">🔵</div><h4>Học V2</h4><p>Tập trung vào dạng quá khứ.</p><button class="go" onclick="showPage('v2')">Học ngay →</button></div>
+<div class="module"><div class="micon">🟣</div><h4>Học V3</h4><p>Tập trung vào past participle.</p><button class="go" onclick="showPage('v3')">Học ngay →</button></div>
+<div class="module" style="grid-column:1/-1"><div class="micon">🎯</div><h4>Học tổng hợp</h4><p>Trộn V, V2, V3 và cả 7 dạng bài.</p><button class="go" onclick="showPage('quiz')">Thử thách →</button></div>
+</div></section>
+
+<section id="table" class="page">
+<div class="section-head"><div><h3>📚 Bảng động từ</h3><p>Chọn nhóm muốn xem.</p></div><div class="table-controls"><button class="filter-btn active" data-filter="all">Tất cả</button><button class="filter-btn" data-filter="regular">Hợp quy tắc</button><button class="filter-btn" data-filter="irregular">Bất quy tắc</button></div></div>
+<div class="table-wrap"><table class="verbs"><thead><tr><th>#</th><th>V1</th><th>V2</th><th>V3</th><th>Nghĩa</th></tr></thead><tbody id="verbTable"></tbody></table></div>
+</section>
+
+<section id="regular" class="page"><div class="quiz"><div class="quiz-card">
+<div class="qnum" id="regularNum"></div><div class="question" id="regularQ"></div><div class="study-form" id="regularForm"></div>
+<div class="answers" id="regularAnswers"></div><div class="write" id="regularWrite" style="display:none"><input id="regularInput" autocomplete="off"><button onclick="checkModuleWrite('regular')">Kiểm tra</button></div>
+<div class="feedback" id="regularFeedback"></div><button class="next" id="regularNext" onclick="nextModule('regular')">Tiếp theo →</button>
+</div></div></section>
+
+<section id="v2" class="page"><div class="quiz"><div class="quiz-card">
+<div class="qnum" id="v2Num"></div><div class="question" id="v2Q"></div><div class="study-form" id="v2Form"></div>
+<div class="answers" id="v2Answers"></div><div class="write" id="v2Write" style="display:none"><input id="v2Input" autocomplete="off"><button onclick="checkModuleWrite('v2')">Kiểm tra</button></div>
+<div class="feedback" id="v2Feedback"></div><button class="next" id="v2Next" onclick="nextModule('v2')">Tiếp theo →</button>
+</div></div></section>
+
+<section id="v3" class="page"><div class="quiz"><div class="quiz-card">
+<div class="qnum" id="v3Num"></div><div class="question" id="v3Q"></div><div class="study-form" id="v3Form"></div>
+<div class="answers" id="v3Answers"></div><div class="write" id="v3Write" style="display:none"><input id="v3Input" autocomplete="off"><button onclick="checkModuleWrite('v3')">Kiểm tra</button></div>
+<div class="feedback" id="v3Feedback"></div><button class="next" id="v3Next" onclick="nextModule('v3')">Tiếp theo →</button>
+</div></div></section>
+
+<section id="quiz" class="page"><div class="quiz"><div class="quiz-card">
+<div class="qnum" id="quizNum"></div><div class="question" id="quizQ"></div><div class="study-form" id="quizForm"></div>
+<div class="answers" id="quizAnswers"></div><div class="write" id="quizWrite" style="display:none"><input id="quizInput" autocomplete="off"><button onclick="checkModuleWrite('quiz')">Kiểm tra</button></div>
+<div class="feedback" id="quizFeedback"></div><button class="next" id="quizNext" onclick="nextModule('quiz')">Câu tiếp theo →</button><div class="score" id="quizScore"></div>
+</div></div></section>
+</main></div>
+
+<script>
+const verbs=[
+["be","was/were","been","là, thì, ở","irregular"],["have","had","had","có","irregular"],["do","did","done","làm","irregular"],["say","said","said","nói","irregular"],["go","went","gone","đi","irregular"],["get","got","got/gotten","nhận, có được","irregular"],["make","made","made","làm, tạo ra","irregular"],["know","knew","known","biết","irregular"],["think","thought","thought","nghĩ","irregular"],["take","took","taken","lấy, mang","irregular"],["see","saw","seen","thấy","irregular"],["come","came","come","đến","irregular"],["want","wanted","wanted","muốn","regular"],["look","looked","looked","nhìn","regular"],["use","used","used","sử dụng","regular"],["find","found","found","tìm thấy","irregular"],["give","gave","given","cho","irregular"],["tell","told","told","kể, bảo","irregular"],["work","worked","worked","làm việc","regular"],["call","called","called","gọi","regular"],["try","tried","tried","cố gắng, thử","regular"],["ask","asked","asked","hỏi","regular"],["need","needed","needed","cần","regular"],["feel","felt","felt","cảm thấy","irregular"],["become","became","become","trở thành","irregular"],["leave","left","left","rời đi, để lại","irregular"],["put","put","put","đặt, để","irregular"],["mean","meant","meant","có nghĩa là","irregular"],["keep","kept","kept","giữ","irregular"],["let","let","let","cho phép","irregular"],["begin","began","begun","bắt đầu","irregular"],["seem","seemed","seemed","dường như","regular"],["help","helped","helped","giúp đỡ","regular"],["talk","talked","talked","nói chuyện","regular"],["turn","turned","turned","xoay, trở thành","regular"],["start","started","started","bắt đầu","regular"],["show","showed","shown/showed","cho xem, chỉ","irregular"],["hear","heard","heard","nghe","irregular"],["play","played","played","chơi","regular"],["run","ran","run","chạy","irregular"],["move","moved","moved","di chuyển","regular"],["like","liked","liked","thích","regular"],["live","lived","lived","sống","regular"],["believe","believed","believed","tin","regular"],["bring","brought","brought","mang đến","irregular"],["happen","happened","happened","xảy ra","regular"],["write","wrote","written","viết","irregular"],["provide","provided","provided","cung cấp","regular"],["sit","sat","sat","ngồi","irregular"],["stand","stood","stood","đứng","irregular"],["lose","lost","lost","mất, thua","irregular"],["pay","paid","paid","trả tiền","irregular"],["meet","met","met","gặp","irregular"],["include","included","included","bao gồm","regular"],["continue","continued","continued","tiếp tục","regular"],["set","set","set","đặt, thiết lập","irregular"],["learn","learned/learnt","learned/learnt","học","irregular"],["change","changed","changed","thay đổi","regular"],["lead","led","led","dẫn dắt","irregular"],["understand","understood","understood","hiểu","irregular"],["watch","watched","watched","xem","regular"],["follow","followed","followed","theo, đi theo","regular"],["stop","stopped","stopped","dừng lại","regular"],["create","created","created","tạo ra","regular"],["speak","spoke","spoken","nói","irregular"],["read","read","read","đọc","irregular"],["allow","allowed","allowed","cho phép","regular"],["add","added","added","thêm vào","regular"],["spend","spent","spent","tiêu, dành","irregular"],["grow","grew","grown","lớn lên, phát triển","irregular"],["open","opened","opened","mở","regular"],["walk","walked","walked","đi bộ","regular"],["win","won","won","thắng","irregular"],["offer","offered","offered","đề nghị, cung cấp","regular"],["remember","remembered","remembered","nhớ","regular"],["love","loved","loved","yêu","regular"],["consider","considered","considered","cân nhắc","regular"],["appear","appeared","appeared","xuất hiện","regular"],["buy","bought","bought","mua","irregular"],["wait","waited","waited","chờ","regular"],["serve","served","served","phục vụ","regular"],["die","died","died","chết","regular"],["send","sent","sent","gửi","irregular"],["expect","expected","expected","mong đợi","regular"],["build","built","built","xây dựng","irregular"],["stay","stayed","stayed","ở lại","regular"],["fall","fell","fallen","rơi, ngã","irregular"],["cut","cut","cut","cắt","irregular"],["reach","reached","reached","đạt tới","regular"],["kill","killed","killed","giết","regular"],["remain","remained","remained","vẫn còn","regular"],["suggest","suggested","suggested","gợi ý","regular"],["raise","raised","raised","nâng lên","regular"],["pass","passed","passed","đi qua, vượt qua","regular"],["sell","sold","sold","bán","irregular"],["require","required","required","yêu cầu","regular"],["report","reported","reported","báo cáo","regular"],["decide","decided","decided","quyết định","regular"],["pull","pulled","pulled","kéo","regular"],["return","returned","returned","trở lại, trả lại","regular"],["explain","explained","explained","giải thích","regular"],["hope","hoped","hoped","hy vọng","regular"],["develop","developed","developed","phát triển","regular"]
+];
+
+let correctStreak=0;
+const state={
+ regular:{index:0,queue:[],mistakes:new Map(),seen:new Map(),current:null},
+ v2:{index:0,queue:[],mistakes:new Map(),seen:new Map(),current:null},
+ v3:{index:0,queue:[],mistakes:new Map(),seen:new Map(),current:null},
+ quiz:{index:0,queue:[],mistakes:new Map(),seen:new Map(),current:null}
+};
+const TASKS={
+ regular:['v2pick','v3pick','vmeaning','v2meaning','v3meaning','v2write','v3write'],
+ v2:['v2pick','v2meaning','v2write'],
+ v3:['v3pick','v3meaning','v3write'],
+ quiz:['v2pick','v3pick','vmeaning','v2meaning','v3meaning','v2write','v3write']
+};
+const irregular=verbs.filter(v=>v[4]==='irregular'), regular=verbs.filter(v=>v[4]==='regular');
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function norm(s){return String(s).toLowerCase().trim().replace(/\s+/g,' ')}
+function accepted(answer, value){return String(value).split('/').map(norm).includes(norm(answer))}
+function weightedVerb(list, st, key){
+ const weights=list.map(v=>1+(st.mistakes.get(v[0])||0)*4+(st.seen.has(v[0])?0:3));
+ let total=weights.reduce((a,b)=>a+b,0), r=Math.random()*total;
+ for(let i=0;i<list.length;i++){r-=weights[i];if(r<=0)return list[i]} return list[0];
+}
+function buildQueue(mode){
+ const list=mode==='regular'?regular:verbs; const tasks=TASKS[mode]; let q=[];
+ for(let round=0;round<2;round++) list.forEach(v=>shuffle(tasks).forEach(t=>q.push({v,t})));
+ return q;
+}
+function nextItem(mode){
+ const st=state[mode], list=mode==='regular'?regular:verbs;
+ if(!st.queue.length || st.index>=st.queue.length){st.queue=buildQueue(mode);st.index=0}
+ const pool=st.queue.slice(st.index,Math.min(st.index+18,st.queue.length));
+ if(!pool.length){st.queue=buildQueue(mode);return nextItem(mode)}
+ const preferred=pool.filter(x=>(st.mistakes.get(x.v[0])||0)>0 || !st.seen.has(x.v[0]));
+ const chosen=weightedVerb((preferred.length?preferred:pool).map(x=>x.v),st,mode);
+ const candidates=(preferred.length?preferred:pool).filter(x=>x.v[0]===chosen[0]);
+ const item=candidates[Math.floor(Math.random()*candidates.length)];
+ st.index=Math.min(st.index+1,st.queue.length);st.current=item;st.seen.set(chosen[0],(st.seen.get(chosen[0])||0)+1);return item;
+}
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ closeMobileMenu(); window.scrollTo({top:0,behavior:'smooth'});
+ if(id==='regular'||id==='v2'||id==='v3'||id==='quiz') renderModule(id);
+}
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>showPage(b.dataset.page));
+function toggleMobileMenu(){document.querySelector('.side').classList.toggle('mobile-open')}
+function closeMobileMenu(){document.querySelector('.side').classList.remove('mobile-open')}
+function fillTable(list,id){document.getElementById(id).innerHTML=list.map((v,i)=>`<tr><td>${i+1}</td><td><b>${v[0]}</b></td><td>${v[1]}</td><td>${v[2]}</td><td>${v[3]}</td></tr>`).join('')}
+function renderTable(filter='all'){fillTable(filter==='all'?verbs:filter==='regular'?regular:irregular,'verbTable')}
+document.querySelectorAll('.filter-btn').forEach(b=>b.onclick=()=>{document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderTable(b.dataset.filter)});
+function taskLabel(t){return ({v2pick:'Chọn V2',v3pick:'Chọn V3',vmeaning:'V sang nghĩa',v2meaning:'V2 sang nghĩa',v3meaning:'V3 sang nghĩa',v2write:'Viết V2',v3write:'Viết V3'})[t]}
+function setupQuestion(mode,item){
+ const v=item.v,t=item.t,prefix=mode;
+ const q=document.getElementById(prefix+'Q'),form=document.getElementById(prefix+'Form'),answers=document.getElementById(prefix+'Answers'),write=document.getElementById(prefix+'Write'),input=document.getElementById(prefix+'Input'),feedback=document.getElementById(prefix+'Feedback'),next=document.getElementById(prefix+'Next');
+ document.getElementById(prefix+'Num').textContent='';
+
+ form.textContent='';answers.innerHTML='';feedback.textContent='';next.classList.remove('show');write.style.display='none';input.value='';input.disabled=false;
+ if(t==='v2pick'){q.textContent=v[0];form.textContent='Chọn V2';makeChoices(mode,answers,v,1)}
+ if(t==='v3pick'){q.textContent=v[0];form.textContent='Chọn V3';makeChoices(mode,answers,v,2)}
+ if(t==='vmeaning'){q.textContent=v[0];form.textContent='Chọn nghĩa';makeChoices(mode,answers,v,3)}
+ if(t==='v2meaning'){q.textContent=v[1];form.textContent='Nghĩa';makeChoices(mode,answers,v,3)}
+ if(t==='v3meaning'){q.textContent=v[2];form.textContent='Nghĩa';makeChoices(mode,answers,v,3)}
+ if(t==='v2write'||t==='v3write'){q.textContent=v[0];form.textContent=t==='v2write'?'Viết V2':'Viết V3';write.style.display='flex';input.placeholder=t==='v2write'?'Nhập V2...':'Nhập V3...'}
+}
+function distractors(v,field){
+ return shuffle(verbs.filter(x=>x[0]!==v[0]).map(x=>x[field])).filter(x=>norm(x)!==norm(v[field])).slice(0,3);
+}
+function makeChoices(mode,box,v,field){
+ const correct=v[field], opts=shuffle([correct,...distractors(v,field)]);opts.forEach(opt=>{const b=document.createElement('button');b.className='answer';b.textContent=opt;b.onclick=()=>answerChoice(mode,b,opt,correct);box.appendChild(b)})
+}
+function answerChoice(mode,btn,opt,correct){
+ const st=state[mode],v=st.current.v;document.querySelectorAll('#'+mode+'Answers .answer').forEach(b=>b.disabled=true);
+ const ok=norm(opt)===norm(correct);if(ok){btn.classList.add('correct');document.getElementById(mode+'Feedback').textContent='🎉 Chính xác!';correctStreak++;st.mistakes.set(v[0],Math.max(0,(st.mistakes.get(v[0])||0)-1))}else{btn.classList.add('wrong');document.getElementById(mode+'Feedback').textContent=`❌ Đáp án: ${correct}`;st.mistakes.set(v[0],(st.mistakes.get(v[0])||0)+1)}
+document.getElementById(mode+'Next').classList.add('show');updateProgress()}
+function checkModuleWrite(mode){
+ const st=state[mode],item=st.current,v=item.v,expected=item.t==='v2write'?v[1]:v[2],input=document.getElementById(mode+'Input'),feedback=document.getElementById(mode+'Feedback');
+ const ok=accepted(input.value,expected);input.disabled=true;if(ok){feedback.textContent='🎉 Chính xác!';correctStreak++;st.mistakes.set(v[0],Math.max(0,(st.mistakes.get(v[0])||0)-1))}else{feedback.textContent=`❌ Đáp án: ${expected}`;st.mistakes.set(v[0],(st.mistakes.get(v[0])||0)+1)}document.getElementById(mode+'Next').classList.add('show');updateProgress();
+}
+function nextModule(mode){renderModule(mode)}
+function renderModule(mode){const item=nextItem(mode);setupQuestion(mode,item);if(mode==='quiz')document.getElementById('quizScore').textContent=`Đúng: ${correctStreak}`}
+function updateProgress(){document.getElementById('streak').textContent=correctStreak;const allSeen=new Set([...state.regular.seen.keys(),...state.v2.seen.keys(),...state.v3.seen.keys(),...state.quiz.seen.keys()]);const pct=Math.min(100,Math.round(allSeen.size/100*100));document.getElementById('sideBar').style.width=pct+'%';document.getElementById('sidePct').textContent=pct+'%'}
+renderTable();
+</script>
+</body>
+</html>
